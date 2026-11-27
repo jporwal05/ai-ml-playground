@@ -9,7 +9,7 @@ Each lesson is one small concept you build yourself. Lessons go in order; each o
 2. [**A model is just a function**](../concepts/02-model-is-a-function/README.md) — Predicting with a line: y = mx + b.
 3. [**Loss**](../concepts/03-loss/README.md) — One number that says "how wrong" the model is.
 4. [**Derivatives as direction**](../concepts/04-derivatives/README.md) — Which way is downhill?
-5. **Gradient descent** — Walking downhill step by step to reduce loss.
+5. [**Gradient descent**](../concepts/05-gradient-descent/README.md) — Walking downhill step by step: the computer turns the knobs by itself.
 6. **Build: linear regression from scratch**
 
 ## Part 2 — Many inputs

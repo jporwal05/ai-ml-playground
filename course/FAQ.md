@@ -50,3 +50,38 @@ The board is straight and the curve bends. At m = 1.8 the board is at 0.8, but t
 
 **Why not just try every knob value, like in Lesson 03?**
 It explodes: 101 values per knob means 101 × 101 = 10,201 tries for two knobs, and an impossible number for millions. The slope gives the direction with two loss calculations per knob.
+
+## Lesson 05 — Gradient descent
+
+**Why multiply the slope by 0.1? What's the significance?**
+The slope tells you direction and roughly how far you are from the bottom, but it isn't a distance you can safely step. Using the slope itself as the step (×1) on `(3 − m)²` jumps from m = 1 to 5, then back to 1, forever. The 0.1 (the **learning rate**) takes only a fraction of what the slope suggests, so you never leap past the bottom.
+
+**Why can't we just add the learning rate to m each step?**
+Adding a fixed amount ignores direction (from m = 5 you'd walk uphill forever) and distance. Even with the direction fixed, a constant step of 0.3 never lands: it jitters 2.8 ↔ 3.1 around a bottom at 3, and it crawls when the bottom is far away. Multiplying by the slope gives big steps when far, small steps when close, and zero at the bottom.
+
+**Mathematically, why multiply? How would someone come up with it?**
+Start from the tangent (Lesson 04): near where you stand, rise ≈ slope × run. You want the rise (change in loss) to be negative. Choose run = −0.1 × slope; then rise ≈ −0.1 × slope × slope, and a number times itself is never negative, so the loss always goes down. Keep the 0.1 small because the tangent is only accurate near the spot.
+
+**Is the step a rise, then? Rise = slope × run?**
+No. The step is a **run**: it moves the knob (horizontal). We choose the run from the slope; we don't compute a rise. After stepping, we just recompute the loss.
+
+**In the little triangle, isn't the slope the hypotenuse, projected onto the base?**
+No. The slope isn't a length; it's the **tilt** of the hypotenuse: rise ÷ run. At m = 1 with a run of 0.4, the rise is ≈ −1.6, and −1.6 ÷ 0.4 = −4, the slope. The hypotenuse's length is ≈ 1.65.
+
+**The slope is a slant and the step is horizontal. Why does the slant decide the run?**
+The slope is used as a **clue to the distance** from the bottom, not as geometry. For `(3 − m)²` the slope is exactly −2 × (distance to the bottom), so run = −0.1 × slope = 20% of the remaining distance. On real curves the relationship is rougher, but still good enough.
+
+**Since we have the loss function, why not try every m from 0 until the slope is 0?**
+You must choose an increment (small = slow, big = imprecise), a start and a direction, and the slope is almost never exactly 0. Above all, with several knobs it becomes a grid whose size multiplies with each knob. To land within 0.001 of 3 from m = 0: walking by 0.001 takes 3,000 steps; gradient descent takes ~36.
+
+**What is `f` in `step(f, m, lr)`? Do I define it?**
+No. It's a placeholder for whichever loss function you pass in, like `slope(f, m, h)` in Lesson 04. Call `step(tiny_loss, 1, 0.1)`, with no parentheses after `tiny_loss`.
+
+**If 20 steps give 21 values, how do I plot them?**
+The list includes the start, so both axes need 21 points (steps 0 to 20). Build the step axis from the list's length so the two can never fall out of sync.
+
+**When it diverges, shouldn't values go both above and below the start?**
+The **knob** does: it zigzags across the bottom (1 → 5.4 → 0.12 → 6.46). The **loss** doesn't: it only climbs (4 → 5.76 → 8.29 → 11.94), because every landing is higher up a wall, whichever side. Watch the loss to spot divergence.
+
+**Why did η = 0.01 crawl on the tiny bowl but explode on the pizzas?**
+The step is η × slope. The pizza valley's walls are ~18× steeper (±70 vs ±4), so the same η makes ~18× bigger steps, which overshoot. A learning rate must suit the valley.

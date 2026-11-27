@@ -18,3 +18,11 @@ Every analogy used in the course, indexed by concept.
 | Derivative / slope | Blindfolded on a hillside: slide your foot a tiny bit and feel whether the ground goes up or down, and by how much. | [04](../concepts/04-derivatives/README.md) |
 | Tangent line | A rigid skateboard resting on a bowl: it touches at one spot, has the bowl's tilt there, and doesn't bend. Tilted down-right = it would roll right. | [04](../concepts/04-derivatives/README.md) |
 | Why tangents stay straight | A taxi meter that kept re-tuning its rate every km would bend; a tangent uses one fixed tilt measured at the spot. | [04](../concepts/04-derivatives/README.md) |
+| Gradient descent | Blindfolded in a valley: feel the tilt, step the other way, repeat until flat. Big steps on steep ground, small steps on gentle ground. | [05](../concepts/05-gradient-descent/README.md) |
+| Learning rate | Walking down a dark staircase: too bold and you miss the landing, too timid and it takes forever. | [05](../concepts/05-gradient-descent/README.md) |
+| Step proportional to the slope | A metal detector: the beep tells you which way the coin is and roughly how far, so you step in proportion to the beep. | [05](../concepts/05-gradient-descent/README.md) |
+| Why the step shrinks near the bottom | A good driver at a stop line: fast when far away, braking harder as it gets close, stopping right on it. A fixed speed stops short or rolls past. | [05](../concepts/05-gradient-descent/README.md) |
+| Gradient descent vs grid search | Finding the lowest point in a city: a grid search knocks on every door; gradient descent pours water on the street and follows where it flows. | [05](../concepts/05-gradient-descent/README.md) |
+| Passing a function as an input (`f`) | A blender with a slot: the blender works the same whatever fruit you drop in. | [05](../concepts/05-gradient-descent/README.md) |
+| Simultaneous update | Take one photo of where you stand, read every knob's slope from it, then step. | [05](../concepts/05-gradient-descent/README.md) |
+| Steps vs values | Fence posts and gaps: 20 steps (gaps) need 21 values (posts). | [05](../concepts/05-gradient-descent/README.md) |
